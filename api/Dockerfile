@@ -9,6 +9,8 @@ COPY prisma ./prisma
 COPY src ./src
 COPY docker-entrypoint.sh ./
 
+# sed quita CR por si el checkout en Windows aún trae CRLF
+# (defensa además de .gitattributes).
 RUN npm ci \
   && npx prisma generate \
   && npm run build \
