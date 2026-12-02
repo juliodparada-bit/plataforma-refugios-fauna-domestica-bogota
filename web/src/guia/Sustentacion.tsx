@@ -330,9 +330,9 @@ function CierreT6() {
     <>
       <h2>Qué cierra T6. Qué se lleva a T7.</h2>
       <Lead>
-        En <code className="guia-code">main</code> (
-        <code className="guia-code">ccac6b5</code>, merge del PR #17 sobre el
-        #11) el Must está construido. No adelantamos S5/S6 a main.
+        En <code className="guia-code">main</code> el Must está construido
+        (umbral S4 = PR #17; Compose = PR #24). No adelantamos S5/S6 a main.
+        El #16 se cerró sin fusionar.
       </Lead>
       <Tabla
         headers={['Cierra T6', 'No cierra T6']}
@@ -371,7 +371,7 @@ function Jwt() {
         rows={[
           [
             'Arranque desde cero',
-            'api/.env.example → .env. DATABASE_URL, JWT_SECRETO, WEB_ORIGEN, PUERTO=3000. npm run prisma:migrate y prisma:seed.',
+            'Revisión: ./scripts/compose.sh up --build. Desarrollo: api/.env.example → .env, migrate y seed.',
           ],
           [
             'Validación de entrada',
@@ -397,9 +397,10 @@ function Arquitectura() {
     <>
       <h2>Dos clientes. Una API. IoT no aplica.</h2>
       <Lead>
-        Vite en 5173 llama a Nest en 3000 con el proxy /api hacia 127.0.0.1.
-        Flutter pega directo al 3000 con Bearer. Prisma escribe en PostgreSQL
-        16, puerto 5433. No hay capa de sensores ni hardware.
+        En revisión, nginx en 5173 reenvía /api a Nest en 3000. En desarrollo,
+        Vite hace de proxy hacia 127.0.0.1:3000. Flutter pega directo al 3000
+        con Bearer. Prisma escribe en PostgreSQL 16, puerto 5433. No hay capa
+        de sensores ni hardware.
       </Lead>
       <Tabla
         headers={['Capa', 'Tecnología', 'Contrato']}
@@ -580,7 +581,7 @@ function Cierre() {
           ['¿Dónde está Nequi?', 'Fuera de alcance. Categoría, cantidad y unidad. WhatsApp coordina la entrega.'],
           ['¿IoT?', 'No aplica. No hay prototipo de sensores ni bonificación D2.'],
           ['¿Solo cookie?', 'No. Web: cookie sid httpOnly. Flutter: Bearer. Mismo JWT. Cookie gana si hay ambas.'],
-          ['¿S5 y S6 ya están?', 'No en main. PR #13 y #14 abiertos. El #16 lo fusiona Brayan.'],
+          ['¿S5 y S6 ya están?', 'No en main. PR #13 y #14 abiertos. El #16 se cerró sin fusionar.'],
           ['¿Por qué 411 errores de lint?', 'Se midió sin --fix. Son estilo. Arreglarlos en T6 mezclaría formato con producto.'],
           ['¿Se bajaron umbrales?', 'No. web 75/75/77/70 (sin tocar). api 88/88/70/92 = S4 vía #17.'],
         ]}

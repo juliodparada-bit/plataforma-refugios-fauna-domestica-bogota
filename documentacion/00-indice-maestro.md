@@ -14,9 +14,9 @@
 | Frase del catálogo | No busca una raza. Busca un hogar. |
 | Ámbito | Área urbana de Bogotá, D.C. — caninos y felinos domésticos |
 | Repositorio | https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota |
-| Última revisión | 26 de noviembre de 2026 (expediente alineado al código; stack Compose) |
+| Última revisión | 2 de diciembre de 2026 (expediente alineado a `main` + Compose; PR #16 cerrado) |
 
-Este expediente lo organizamos Julio David Parada León y Brayan Alejandro Sánchez. Julio firma como Product Owner del hilo documental. El expediente SENA vive en `documentacion/` (fases 1–4). `docs/` es **otra** carpeta: material del bootcamp de pruebas (`matriz-rotacion.md`); el camino de auditoría del [PR #16](https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota/pull/16) no está en `main`. No se mezclan.
+Este expediente lo organizamos Julio David Parada León y Brayan Alejandro Sánchez. Julio firma como Product Owner del hilo documental. El expediente SENA vive en `documentacion/` (fases 1–4). `docs/` es **otra** carpeta: material del bootcamp de pruebas (`matriz-rotacion.md`). El camino de auditoría del [PR #16](https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota/pull/16) se cerró sin fusionar; no está en `main`. No se mezclan.
 
 ---
 

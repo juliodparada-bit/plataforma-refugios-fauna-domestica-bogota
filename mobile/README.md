@@ -32,7 +32,7 @@ HTTP en claro está permitido solo para el piloto local (`usesCleartextTraffic` 
 
 ## Cuentas de piloto
 
-Las mismas de [3.1](../documentacion/03-ejecucion-y-desarrollo/3.1-entorno-de-desarrollo.md):
+No se pintan en **Entrar** ni en **Crear cuenta** (igual que en la web). Cópialas de aquí o de [3.1](../documentacion/03-ejecucion-y-desarrollo/3.1-entorno-de-desarrollo.md):
 
 | Rol | Correo | Contraseña |
 |---|---|---|

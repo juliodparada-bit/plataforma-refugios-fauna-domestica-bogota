@@ -9,7 +9,7 @@ Carpeta `docs/`: artefactos del **bootcamp de pruebas** (rotación por semanas).
 | @juliodparada-bit | E2E (PR #6, `main`) | Front (PR #7, `main`) | Front: Entrar (PR #9, `main`) | API (PR #11, `main`) | | | | | |
 | @brayaansanchezp29-debug | pendiente | | | | | | | | |
 
-**S5 y S6 no están en `main`.** Viven en los PR **abiertos** [#13](https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota/pull/13) (`page.route`) y [#14](https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota/pull/14) (Postgres 5434). No se asignan aquí como capa cerrada. El [PR #16](https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota/pull/16) (camino de auditoría) lo fusiona Brayan; ese archivo no está en este árbol.
+**S5 y S6 no están en `main`.** Viven en los PR **abiertos** [#13](https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota/pull/13) (`page.route`) y [#14](https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota/pull/14) (Postgres 5434). No se asignan aquí como capa cerrada. El [PR #16](https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota/pull/16) (camino de auditoría) se cerró sin fusionar; ese archivo no está en este árbol.
 
 Umbrales **vigentes** (archivos): `web/vite.config.ts` 75 / 75 / 77 / 70 (`testTimeout` 20000); `api/jest.config.cjs` 88 / 88 / 92 / 70. Front no se toca. El piso de API S4 entró a `main` por el [PR #17](https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota/pull/17).
 

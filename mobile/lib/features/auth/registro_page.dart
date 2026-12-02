@@ -90,11 +90,6 @@ class _RegistroPageState extends ConsumerState<RegistroPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                'Si quieres explorar primero, usa las cuentas de piloto al entrar.',
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              const SizedBox(height: 12),
               TextFormField(
                 controller: _nombre,
                 textCapitalization: TextCapitalization.words,
