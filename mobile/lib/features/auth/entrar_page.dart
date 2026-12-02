@@ -6,12 +6,6 @@ import '../../core/providers.dart';
 import '../../core/validacion.dart';
 import '../../core/widgets/comun.dart';
 
-const _pilotos = [
-  ('Entidad verificada (Nivel 1)', 'entidad.ejemplo@local.test'),
-  ('Adoptante (ya respondió las 5 preguntas)', 'adoptante.ejemplo@local.test'),
-  ('Donante de insumos', 'donante.ejemplo@local.test'),
-];
-
 class EntrarPage extends ConsumerStatefulWidget {
   const EntrarPage({super.key});
 
@@ -53,30 +47,14 @@ class _EntrarPageState extends ConsumerState<EntrarPage> {
     return HojaPagina(
       kicker: 'Sesión',
       titulo: 'Entrar',
-      proposito: 'Correo y contraseña. También puedes usar una cuenta de piloto.',
+      proposito:
+          'Correo y contraseña. Bogotá urbana, caninos y felinos, donación en especie. Sin recaudo.',
       hijo: AutofillGroup(
         child: Form(
           key: _form,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const AvisoCaja(
-                texto:
-                    'Cuentas de piloto (clave EjemploLocal123): entidad.ejemplo@local.test, adoptante.ejemplo@local.test, donante.ejemplo@local.test. Validador: validador@local.test / CambiaEsto123. No son personas ni refugios reales.',
-              ),
-              const SizedBox(height: 8),
-              for (final p in _pilotos)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  minVerticalPadding: 12,
-                  title: Text(p.$1),
-                  subtitle: Text(p.$2),
-                  onTap: () {
-                    _correo.text = p.$2;
-                    _clave.text = 'EjemploLocal123';
-                  },
-                ),
-              const SizedBox(height: 8),
               TextFormField(
                 controller: _correo,
                 keyboardType: TextInputType.emailAddress,

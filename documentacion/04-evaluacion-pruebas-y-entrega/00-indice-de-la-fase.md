@@ -27,7 +27,7 @@ Los siete entregables del instructor están tabulados en el [índice maestro](..
 | [4.6 Cierre T6 y T7](4.6-cierre-t6-y-t7.md) | Qué cierra el trimestre 6 y qué queda fuera |
 | [4.7 Calidad y deuda](4.7-calidad-y-deuda.md) | Lint, backends de formación, deuda priorizada |
 | [4.8 Plan de respaldo](4.8-plan-de-respaldo.md) | GitHub + `pg_dump` de `refugios-pg` + semilla. Sin nube |
-| [4.9 Manual de instalación](4.9-manual-instalacion.md) | Primera vez: Git, Node, Docker, clonar, `.env`, npm, Prisma |
+| [4.9 Manual de instalación](4.9-manual-instalacion.md) | Primera vez: Git, Podman/Docker, clonar. Node y `.env` solo para el camino npm |
 
 El 4.4 y el 4.9 son entregables **distintos** (el instructor los pidió aparte). El [3.1](../03-ejecucion-y-desarrollo/3.1-entorno-de-desarrollo.md) queda como resumen de entorno de desarrollo.
 
