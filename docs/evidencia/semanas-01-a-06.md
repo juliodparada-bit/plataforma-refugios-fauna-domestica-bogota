@@ -55,7 +55,7 @@ Mutante corrido: el título vacío pasó a «No hay animales». Playwright fall�
 
 ## Semana 6 — BD
 
-`docker-compose.yml` levanta PostgreSQL 16 en el puerto **5434**, base `refugios_test`. El desarrollo sigue en `compose.yml`, puerto 5433.
+`compose.test.yml` levanta PostgreSQL 16 en el puerto **5434**, base `refugios_test`. El desarrollo sigue en `compose.yml`, puerto 5433. El `beforeAll` aborta si `DATABASE_URL` no contiene `refugios_test`.
 
 Limpieza: `TRUNCATE ... CASCADE` antes de cada test, porque no hay una transacción que envuelva el `PrismaClient` de varias consultas y queremos el mismo estado aunque un test haga commit.
 
@@ -67,4 +67,4 @@ Los tres tests de integración:
 
 Prueba de fuego: las dos corridas seguidas de `animales.integracion.test.ts` quedaron en verde, con la misma `DATABASE_URL` y el esquema aplicado con `prisma migrate deploy`. En este entorno no hay Docker, así que no se pudo ejecutar `docker compose down -v`; el truncado entre tests es el que deja la segunda corrida igual que la primera.
 
-Mutante corrido: se quitó el `orderBy`. PostgreSQL devolvió `['Antes', 'Después']` y el test esperaba `['Después', 'Antes']`. Se restauró. En esta sesión no hay Docker: las dos corridas verdes se hicieron contra PostgreSQL 16 con `TRUNCATE`, no con `docker compose down -v`. El `docker-compose.yml` queda para correr esa prueba de fuego en el computador de Brayan.
+Mutante corrido: se quitó el `orderBy`. PostgreSQL devolvió `['Antes', 'Después']` y el test esperaba `['Después', 'Antes']`. Se restauró. En esta sesión no hay Docker: las dos corridas verdes se hicieron contra PostgreSQL 16 con `TRUNCATE`, no con `docker compose down -v`. El `compose.test.yml` queda para correr esa prueba de fuego en el computador de Brayan.

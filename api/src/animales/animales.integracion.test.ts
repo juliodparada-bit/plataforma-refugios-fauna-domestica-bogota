@@ -14,6 +14,11 @@ describir('Animal contra PostgreSQL de pruebas', () => {
   let prisma: PrismaClient;
 
   beforeAll(() => {
+    if (!/refugios_test/.test(databaseUrl ?? '')) {
+      throw new Error(
+        'DATABASE_URL no apunta a la base de pruebas (refugios_test). Aborto para no truncar el Postgres de desarrollo.',
+      );
+    }
     execSync('npx prisma migrate deploy', {
       cwd: process.cwd(),
       env: process.env,

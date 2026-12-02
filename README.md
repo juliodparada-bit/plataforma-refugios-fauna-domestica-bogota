@@ -16,20 +16,21 @@ En local: Postgres de desarrollo en `5433` (`compose.yml`), API en `3000`, clien
 
 ## Pruebas (bootcamp, parte de Julio David Parada León)
 
-La base de pruebas no es la de desarrollo. Vive en `docker-compose.yml`, puerto **5434**, base `refugios_test`.
+La base de pruebas no es la de desarrollo. Vive en `compose.test.yml`, puerto **5434**, base `refugios_test`.
 
 ```bash
-docker compose -f docker-compose.yml up -d --wait
+docker compose -f compose.test.yml up -d --wait
 cd api && DATABASE_URL=postgresql://refugios:refugios_test@127.0.0.1:5434/refugios_test npm test
-cd api && DATABASE_URL=postgresql://refugios:refugios_test@127.0.0.1:5434/refugios_test npm test
-docker compose -f docker-compose.yml down -v
+docker compose -f compose.test.yml down -v
 ```
 
 Sin `DATABASE_URL`, `npm test` en `api/` corre la suite y se salta la integración. En `web/`, `npm test` mide la cobertura. El E2E de la contraseña incorrecta entra al API real, así que `e2e/` también necesita esa `DATABASE_URL`:
 
 ```bash
 cd e2e && DATABASE_URL=postgresql://refugios:refugios_test@127.0.0.1:5434/refugios_test pnpm test
-``` La matriz y los mutantes están en `docs/matriz-rotacion.md` y `docs/evidencia/`. Guion de 15 minutos: [http://localhost:5173/sustentacion](http://localhost:5173/sustentacion) ([4.5](documentacion/04-evaluacion-pruebas-y-entrega/4.5-sustentacion.md)). Detalle de la app: [mobile/README.md](mobile/README.md).
+```
+
+La matriz y los mutantes están en `docs/matriz-rotacion.md` y `docs/evidencia/`. Guion de 15 minutos: [http://localhost:5173/sustentacion](http://localhost:5173/sustentacion) ([4.5](documentacion/04-evaluacion-pruebas-y-entrega/4.5-sustentacion.md)). Detalle de la app: [mobile/README.md](mobile/README.md).
 
 **Cuentas de piloto** (solo local): `entidad.ejemplo@local.test`, `adoptante.ejemplo@local.test` y `donante.ejemplo@local.test`, todas con `EjemploLocal123`. Detalle en [3.1](documentacion/03-ejecucion-y-desarrollo/3.1-entorno-de-desarrollo.md).
 
