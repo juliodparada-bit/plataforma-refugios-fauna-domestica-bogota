@@ -53,6 +53,6 @@ test('entrar muestra el error de validación que devuelve el API', async ({ page
   await page.getByLabel('Contraseña').fill('Correcta123');
   await page.locator('form').getByRole('button', { name: 'Entrar' }).click();
 
-  expect(cuerpo).toContain('ada@mestizo.test');
   await expect(page.getByRole('alert')).toContainText('correo debe ser un email');
+  expect(cuerpo).toContain('ada@mestizo.test');
 });
