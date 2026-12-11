@@ -18,6 +18,7 @@ import { esCuentaPiloto } from '../comun/demo';
 import { PrismaService } from '../prisma/prisma.service';
 import { calcularPuntaje } from '../dominio/puntaje';
 import type { PublicarAnimalDto } from './dto/publicar.dto';
+import { responder } from './rag';
 
 const MAX_BYTES = 5_242_880;
 const MIME_FOTO = ['image/jpeg', 'image/png', 'image/webp'];
@@ -162,6 +163,36 @@ export class AnimalesService {
       });
     }
     return listados;
+  }
+
+  async preguntar(pregunta: string) {
+    const q = (typeof pregunta === 'string' ? pregunta : '').trim();
+    if (q.length < 3) {
+      throw new BadRequestException('Escribe la pregunta con al menos 3 caracteres.');
+    }
+    if (q.length > 240) {
+      throw new BadRequestException('La pregunta no puede superar 240 caracteres.');
+    }
+    const filas = await this.prisma.animal.findMany({
+      where: { estado: EstadoAnimal.publicado },
+      select: {
+        id: true,
+        nombre: true,
+        especie: true,
+        historia: true,
+        localidad: { select: { nombre: true } },
+      },
+    });
+    return responder(
+      filas.map((a) => ({
+        id: a.id,
+        nombre: a.nombre,
+        especie: a.especie,
+        localidad: a.localidad.nombre,
+        historia: a.historia,
+      })),
+      q,
+    );
   }
 
   async mios(usuarioId: string) {

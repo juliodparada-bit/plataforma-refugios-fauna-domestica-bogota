@@ -19,7 +19,7 @@ Los siete entregables del instructor están tabulados en el [índice maestro](..
 | Archivo | Para qué sirve |
 |---|---|
 | [4.1 Pruebas](4.1-pruebas.md) | Plan: niveles para principiantes, ambiente, umbrales, Postman, reporte y ciclos |
-| [Matriz de casos](4.1-matriz-casos.md) | 32 casos POSITIVO/NEGATIVO de tests en `main` |
+| [Matriz de casos](4.1-matriz-casos.md) | 34 casos POSITIVO/NEGATIVO de tests del árbol |
 | [4.2 Manual técnico](4.2-manual-tecnico.md) | Mapa a 2.1, 3.1, API y módulos de código |
 | [4.3 Manual de usuario](4.3-manual-usuario.md) | Recorrido por rol (visitante → validador), cuentas de piloto |
 | [4.4 Despliegue](4.4-despliegue.md) | Un comando Compose (Postgres 5433, API 3000, web 5173). Checklist de revisión |

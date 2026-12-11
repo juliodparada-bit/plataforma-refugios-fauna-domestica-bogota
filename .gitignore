@@ -49,3 +49,6 @@ mobile/android/app/release/
 # IDE
 .idea/
 *.swp
+
+# Paréntesis: entregas sueltas, fuera del expediente
+para-imprimir/

@@ -39,6 +39,12 @@ export class AnimalesController {
     return this.servicio.catalogo({ especie, localidadId }, req.sesion?.sub);
   }
 
+  /** Antes de `animales/:id`: si no, Nest leería «preguntar» como un id. */
+  @Get('animales/preguntar')
+  preguntar(@Query('q') q?: string) {
+    return this.servicio.preguntar(q ?? '');
+  }
+
   @Get('animales/mios')
   @UseGuards(SesionGuard, RolesGuard)
   @Roles('entidad')

@@ -43,7 +43,7 @@ No se pintan en **Entrar** ni en **Crear cuenta** (igual que en la web). Cópial
 
 ## Qué cubre esta versión
 
-Inicio (tres caminos), entrar/registro, cuenta con foto, catálogo + perfil de animal, cuestionario y postulaciones del adoptante, necesidades + perfil de entidad (donante), alta / postulaciones / deseos / verificación (entidad con sello), cola del validador. HU-12 a HU-14 (editar/archivar animal, recuperar contraseña, varias fotos) siguen fuera, igual que en la web.
+Inicio (tres caminos), entrar/registro, cuenta con foto, catálogo + perfil de animal, cuestionario y postulaciones del adoptante, necesidades + perfil de entidad (donante), alta / postulaciones / deseos / verificación (entidad con sello), cola del validador. La pregunta a las historias (`GET /animales/preguntar`) está en el catálogo web; aquí el catálogo sigue con filtros de especie y localidad. HU-12 a HU-14 (editar/archivar animal, recuperar contraseña, varias fotos) siguen fuera, igual que en la web.
 
 ## Análisis
 

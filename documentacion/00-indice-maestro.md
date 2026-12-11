@@ -127,7 +127,7 @@ La lista de internet (análisis → diseño → desarrollo → despliegue) es el
 |---|---|
 | [Índice fase 4](04-evaluacion-pruebas-y-entrega/00-indice-de-la-fase.md) | Mapa de la fase |
 | [4.1 Pruebas](04-evaluacion-pruebas-y-entrega/4.1-pruebas.md) | Niveles (para principiantes), ambiente, umbrales, Postman, reporte y ciclos |
-| [Matriz de casos](04-evaluacion-pruebas-y-entrega/4.1-matriz-casos.md) | 32 casos POSITIVO/NEGATIVO sacados de tests de `main` |
+| [Matriz de casos](04-evaluacion-pruebas-y-entrega/4.1-matriz-casos.md) | 34 casos POSITIVO/NEGATIVO sacados de tests del árbol |
 | [4.2 Manual técnico](04-evaluacion-pruebas-y-entrega/4.2-manual-tecnico.md) | Ancla de módulos de código |
 | [4.3 Manual de usuario](04-evaluacion-pruebas-y-entrega/4.3-manual-usuario.md) | Recorrido por rol, pantallas y cuentas de piloto |
 | [4.4 Despliegue](04-evaluacion-pruebas-y-entrega/4.4-despliegue.md) | Un comando Compose (Postgres, API y web); sin URL pública |

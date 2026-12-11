@@ -73,6 +73,35 @@ function prismaDePublicacion() {
   };
 }
 
+describe('AnimalesService.preguntar', () => {
+  it('solo lee animales publicados y cita la historia que coincide', async () => {
+    const prisma = prismaDePublicacion();
+    prisma.animal.findMany.mockResolvedValue([
+      {
+        id: 'luna',
+        nombre: 'Luna',
+        especie: 'canino',
+        historia: 'Llegó flaca del humedal. Convive con gatos si hay tiempo de presentación.',
+        localidad: { nombre: 'Kennedy' },
+      },
+    ]);
+    const servicio = new AnimalesService(prisma as never);
+
+    const r = await servicio.preguntar('convive con gatos');
+
+    expect(prisma.animal.findMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { estado: EstadoAnimal.publicado } }),
+    );
+    expect(r.fuentes.map((f) => f.nombre)).toEqual(['Luna']);
+    expect(r.respuesta).toContain('humedal');
+  });
+
+  it('una pregunta de dos letras no busca', async () => {
+    const servicio = new AnimalesService(prismaDePublicacion() as never);
+    await expect(servicio.preguntar('ok')).rejects.toThrow(BadRequestException);
+  });
+});
+
 describe('AnimalesService.publicar', () => {
   it('un nombre de un solo carácter no se guarda', async () => {
     const prisma = prismaDePublicacion();
