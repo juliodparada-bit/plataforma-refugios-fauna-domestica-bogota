@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
-import { api, type Localidad, type TarjetaAnimal } from '../api';
+import { api, type Localidad, type RespuestaHistorias, type TarjetaAnimal } from '../api';
 import { Pagina } from '../componentes/Pagina';
 import { historiaVisible, nombreVisible } from '../demo';
 import { etiquetaEspecie, etiquetaSello } from '../etiquetas';
@@ -47,6 +47,9 @@ export function Catalogo({
   const [items, setItems] = useState<TarjetaAnimal[]>([]);
   const [error, setError] = useState('');
   const [cargando, setCargando] = useState(true);
+  const [pregunta, setPregunta] = useState('');
+  const [buscando, setBuscando] = useState(false);
+  const [hallazgo, setHallazgo] = useState<RespuestaHistorias | null>(null);
   const reducirMovimiento = useReducedMotion();
 
   useEffect(() => {
@@ -77,6 +80,25 @@ export function Catalogo({
       });
     return () => ac.abort();
   }, [especie, localidadId]);
+
+  async function preguntar(e: FormEvent) {
+    e.preventDefault();
+    const q = pregunta.trim();
+    if (q.length < 3) {
+      setError('Escribe la pregunta con al menos 3 caracteres.');
+      return;
+    }
+    setBuscando(true);
+    setError('');
+    try {
+      setHallazgo(await api.preguntarHistorias(q));
+    } catch (err) {
+      setHallazgo(null);
+      setError(err instanceof Error ? err.message : 'No pude buscar en las historias.');
+    } finally {
+      setBuscando(false);
+    }
+  }
 
   return (
     <Pagina
@@ -117,6 +139,34 @@ export function Catalogo({
             ))}
           </select>
         </label>
+      </form>
+      <form className="barra-filtros pregunta-historias" onSubmit={(e) => void preguntar(e)}>
+        <label>
+          Pregunta a las historias
+          <input
+            value={pregunta}
+            onChange={(e) => setPregunta(e.target.value)}
+            placeholder="Un perro tranquilo que conviva con gatos"
+            maxLength={240}
+          />
+        </label>
+        <button type="submit" className="primario" disabled={buscando}>
+          {buscando ? 'Buscando…' : 'Buscar'}
+        </button>
+        {hallazgo && (
+          <div className="pregunta-respuesta">
+            <p>{hallazgo.respuesta}</p>
+            {hallazgo.fuentes.length > 0 && (
+              <p className="pregunta-fuentes">
+                {hallazgo.fuentes.map((f) => (
+                  <button key={f.id} type="button" className="enlace" onClick={() => alAbrir(f.id)}>
+                    {f.nombre}
+                  </button>
+                ))}
+              </p>
+            )}
+          </div>
+        )}
       </form>
       {error && (
         <p className="error" role="alert">

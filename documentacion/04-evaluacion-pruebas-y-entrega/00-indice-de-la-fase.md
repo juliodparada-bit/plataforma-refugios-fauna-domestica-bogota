@@ -19,7 +19,7 @@ Los siete entregables del instructor están tabulados en el [índice maestro](..
 | Archivo | Para qué sirve |
 |---|---|
 | [4.1 Pruebas](4.1-pruebas.md) | Plan: niveles para principiantes, ambiente, umbrales, Postman, reporte y ciclos |
-| [Matriz de casos](4.1-matriz-casos.md) | 32 casos POSITIVO/NEGATIVO de tests en `main` |
+| [Matriz de casos](4.1-matriz-casos.md) | 34 casos POSITIVO/NEGATIVO de tests del árbol |
 | [4.2 Manual técnico](4.2-manual-tecnico.md) | Mapa a 2.1, 3.1, API y módulos de código |
 | [4.3 Manual de usuario](4.3-manual-usuario.md) | Recorrido por rol (visitante → validador), cuentas de piloto |
 | [4.4 Despliegue](4.4-despliegue.md) | Un comando Compose (Postgres 5433, API 3000, web 5173). Checklist de revisión |
@@ -27,7 +27,7 @@ Los siete entregables del instructor están tabulados en el [índice maestro](..
 | [4.6 Cierre T6 y T7](4.6-cierre-t6-y-t7.md) | Qué cierra el trimestre 6 y qué queda fuera |
 | [4.7 Calidad y deuda](4.7-calidad-y-deuda.md) | Lint, backends de formación, deuda priorizada |
 | [4.8 Plan de respaldo](4.8-plan-de-respaldo.md) | GitHub + `pg_dump` de `refugios-pg` + semilla. Sin nube |
-| [4.9 Manual de instalación](4.9-manual-instalacion.md) | Primera vez: Git, Node, Docker, clonar, `.env`, npm, Prisma |
+| [4.9 Manual de instalación](4.9-manual-instalacion.md) | Primera vez: Git, Podman/Docker, clonar. Node y `.env` solo para el camino npm |
 
 El 4.4 y el 4.9 son entregables **distintos** (el instructor los pidió aparte). El [3.1](../03-ejecucion-y-desarrollo/3.1-entorno-de-desarrollo.md) queda como resumen de entorno de desarrollo.
 

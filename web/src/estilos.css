@@ -736,7 +736,8 @@ h2 {
 .formulario select,
 .formulario textarea,
 .filtros select,
-.barra-filtros select {
+.barra-filtros select,
+.barra-filtros input {
   padding: 0.65rem 0.75rem;
   border: 1px solid var(--linea-ui);
   border-radius: 0.55rem;
@@ -1565,6 +1566,29 @@ label.rol-card > span:not(.guia-icono) {
   margin: 0 0 1.25rem;
 }
 
+.pregunta-historias {
+  align-items: end;
+}
+
+.pregunta-respuesta,
+.pregunta-fuentes {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: var(--fuente-cuerpo);
+  font-style: normal;
+  font-size: var(--texto-cuerpo);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tinta);
+}
+
+.pregunta-fuentes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .barra-filtros {
   padding: 0.7rem 0.85rem;
   background: var(--superficie);
@@ -1590,7 +1614,8 @@ label.rol-card > span:not(.guia-icono) {
 .formulario select,
 .formulario textarea,
 .filtros select,
-.barra-filtros select {
+.barra-filtros select,
+.barra-filtros input {
   text-transform: none;
   letter-spacing: 0;
 }
@@ -2269,7 +2294,8 @@ code {
 [data-tema="oscuro"] .formulario select,
 [data-tema="oscuro"] .formulario textarea,
 [data-tema="oscuro"] .filtros select,
-[data-tema="oscuro"] .barra-filtros select {
+[data-tema="oscuro"] .barra-filtros select,
+[data-tema="oscuro"] .barra-filtros input {
   background: var(--superficie-2);
   border-color: var(--linea-ui);
   color: var(--tinta);

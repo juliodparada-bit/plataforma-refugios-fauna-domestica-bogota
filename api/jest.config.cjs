@@ -10,7 +10,8 @@ module.exports = {
     '**/*.(t|j)s',
     // Arranque del proceso: no tiene reglas de negocio.
     '!main.ts',
-    // Adaptador de Prisma: se prueba con integración contra PostgreSQL (semana 6).
+    // Adaptador de Prisma: en este árbol se prueba con dobles. La integración
+    // contra PostgreSQL de pruebas (5434) vive en el PR #14, no en main.
     '!prisma/**',
     // Módulos de Nest: solo cablean proveedores, sin reglas.
     '!**/*.module.ts',
@@ -20,7 +21,7 @@ module.exports = {
   ],
   coverageDirectory: '../coverage',
   testEnvironment: 'node',
-  // El piso de la semana 6. El comando `npm test` falla si la lógica medida baja de aquí.
+  // Piso S4 (PR #17). El comando `npm test` falla si la lógica medida baja de aquí.
   coverageThreshold: {
     global: {
       lines: 88,

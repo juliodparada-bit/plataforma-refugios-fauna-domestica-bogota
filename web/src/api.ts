@@ -59,6 +59,21 @@ export type SolicitudVerificacion = {
   };
 };
 
+export type FuenteHistoria = {
+  id: string;
+  nombre: string;
+  especie: string;
+  localidad: string;
+  historia: string;
+  similitud: number;
+};
+
+export type RespuestaHistorias = {
+  pregunta: string;
+  respuesta: string;
+  fuentes: FuenteHistoria[];
+};
+
 export type TarjetaAnimal = {
   id: string;
   nombre: string;
@@ -250,6 +265,8 @@ export const api = {
     }),
   urlEvidencia: (verificacionId: string, evidenciaId: string) =>
     `/api/verificaciones/${verificacionId}/evidencias/${evidenciaId}`,
+  preguntarHistorias: (pregunta: string, init?: RequestInit) =>
+    pedir<RespuestaHistorias>(`/animales/preguntar?q=${encodeURIComponent(pregunta)}`, init),
   catalogo: (q?: { especie?: string; localidadId?: string }, init?: RequestInit) => {
     const p = new URLSearchParams();
     if (q?.especie) p.set('especie', q.especie);

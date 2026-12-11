@@ -14,9 +14,9 @@
 | Frase del catálogo | No busca una raza. Busca un hogar. |
 | Ámbito | Área urbana de Bogotá, D.C. — caninos y felinos domésticos |
 | Repositorio | https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota |
-| Última revisión | 26 de noviembre de 2026 (expediente alineado al código; stack Compose) |
+| Última revisión | 2 de diciembre de 2026 (expediente alineado a `main` + Compose; PR #16 cerrado) |
 
-Este expediente lo organizamos Julio David Parada León y Brayan Alejandro Sánchez. Julio firma como Product Owner del hilo documental. El expediente SENA vive en `documentacion/` (fases 1–4). `docs/` es **otra** carpeta: material del bootcamp de pruebas (`matriz-rotacion.md`); el camino de auditoría del [PR #16](https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota/pull/16) no está en `main`. No se mezclan.
+Este expediente lo organizamos Julio David Parada León y Brayan Alejandro Sánchez. Julio firma como Product Owner del hilo documental. El expediente SENA vive en `documentacion/` (fases 1–4). `docs/` es **otra** carpeta: material del bootcamp de pruebas (`matriz-rotacion.md`). El camino de auditoría del [PR #16](https://github.com/juliodparada-bit/plataforma-refugios-fauna-domestica-bogota/pull/16) se cerró sin fusionar; no está en `main`. No se mezclan.
 
 ---
 
@@ -127,7 +127,7 @@ La lista de internet (análisis → diseño → desarrollo → despliegue) es el
 |---|---|
 | [Índice fase 4](04-evaluacion-pruebas-y-entrega/00-indice-de-la-fase.md) | Mapa de la fase |
 | [4.1 Pruebas](04-evaluacion-pruebas-y-entrega/4.1-pruebas.md) | Niveles (para principiantes), ambiente, umbrales, Postman, reporte y ciclos |
-| [Matriz de casos](04-evaluacion-pruebas-y-entrega/4.1-matriz-casos.md) | 32 casos POSITIVO/NEGATIVO sacados de tests de `main` |
+| [Matriz de casos](04-evaluacion-pruebas-y-entrega/4.1-matriz-casos.md) | 34 casos POSITIVO/NEGATIVO sacados de tests del árbol |
 | [4.2 Manual técnico](04-evaluacion-pruebas-y-entrega/4.2-manual-tecnico.md) | Ancla de módulos de código |
 | [4.3 Manual de usuario](04-evaluacion-pruebas-y-entrega/4.3-manual-usuario.md) | Recorrido por rol, pantallas y cuentas de piloto |
 | [4.4 Despliegue](04-evaluacion-pruebas-y-entrega/4.4-despliegue.md) | Un comando Compose (Postgres, API y web); sin URL pública |

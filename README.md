@@ -32,7 +32,7 @@ Orden del análisis: **1.5 (portada vigente) → 1.1 → 1.2 → 1.3 → 2.1 →
 
 En local: `./scripts/compose.sh up --build`. Postgres en `5433`, API en `3000`, cliente web en [http://localhost:5173](http://localhost:5173), app Flutter en `mobile/`. Diapositivas T6: [http://localhost:5173/sustentacion](http://localhost:5173/sustentacion) (guion [4.5](documentacion/04-evaluacion-pruebas-y-entrega/4.5-sustentacion.md)). Detalle de la app: [mobile/README.md](mobile/README.md).
 
-**Cuentas de piloto** (solo local; no se pintan en Entrar ni Crear cuenta): `entidad.ejemplo@local.test`, `adoptante.ejemplo@local.test` y `donante.ejemplo@local.test`, todas con `EjemploLocal123`. Detalle en [3.1](documentacion/03-ejecucion-y-desarrollo/3.1-entorno-de-desarrollo.md).
+**Cuentas de piloto** (solo local; no se pintan en Entrar ni Crear cuenta, ni en la web ni en Flutter): `entidad.ejemplo@local.test`, `adoptante.ejemplo@local.test` y `donante.ejemplo@local.test` con `EjemploLocal123`; validador `validador@local.test` / `CambiaEsto123`. Detalle en [3.1](documentacion/03-ejecucion-y-desarrollo/3.1-entorno-de-desarrollo.md).
 
 ## Alcance del prototipo
 

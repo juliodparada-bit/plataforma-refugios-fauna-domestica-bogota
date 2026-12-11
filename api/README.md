@@ -19,6 +19,7 @@ Rutas (el cliente web las llama con el prefijo `/api`; Postman apunta a `http://
 | POST | `/verificaciones/:id/resolver` | HU-04 |
 | POST | `/animales` | HU-05 |
 | GET | `/animales` · `/animales/:id` | HU-06 |
+| GET | `/animales/preguntar?q=` | HU-06. Pública. Declarada **antes** de `/animales/:id`. Solo historias `publicado`; cita ese texto. La raza no entra |
 | GET | `/animales/mios` | HU-05 |
 | GET | `/animales/:id/fotos/:fotoId` | HU-06 |
 | PUT | `/perfil` · GET `/perfil` | HU-07 |
@@ -33,3 +34,5 @@ Rutas (el cliente web las llama con el prefijo `/api`; Postman apunta a `http://
 | GET | `/reservas/:id/evidencia` | HU-11 |
 
 No hay rutas de recaudo ni de pasarela. Publicar animales o ítems exige sello Nivel 1 o Nivel 2 (`selloPermitePublicar` en `api/src/comun/entidad.ts`).
+
+`GET /animales/preguntar` arma la respuesta en `api/src/animales/rag.ts`: recupera las historias publicadas que más se parecen a la pregunta y cita solo ese texto. No llama a un modelo externo y no cambia el puntaje de las cinco reglas (`api/src/dominio/puntaje.ts`).
